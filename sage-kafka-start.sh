@@ -103,4 +103,4 @@ apply_acls &
 
 # INTERNAL is advertised as localhost, since MirrorMaker shares this pod's network.
 exec "$KAFKA_BIN/kafka-server-start.sh" "$RUNTIME_CONFIG" \
-  --override "advertised.listeners=INTERNAL://localhost:9092,EXTERNAL://${MIRROR_ADVERTISED_HOST}:${MIRROR_EXTERNAL_PORT},LOCAL://127.0.0.1:9095"
+  --override "advertised.listeners=INTERNAL://localhost:9092,EXTERNAL://${MIRROR_ADVERTISED_HOST}:${MIRROR_EXTERNAL_PORT},K8S://${MIRROR_K8S_ADVERTISED_HOST}:${MIRROR_K8S_ADVERTISED_PORT},LOCAL://127.0.0.1:9095"

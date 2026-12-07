@@ -39,12 +39,18 @@ spec:
           value: "localhost"
         - name: MIRROR_EXTERNAL_PORT
           value: "9094"
+        - name: MIRROR_K8S_ADVERTISED_HOST
+          value: "neon-kafka-mirror.default.svc.cluster.local"
+        - name: MIRROR_K8S_ADVERTISED_PORT
+          value: "9094"
       envFrom:
         - configMapRef:
             name: mirror-secrets
       ports:
         - containerPort: 9094   # SASL/SCRAM clients outside the pod
           hostPort: 9094
+        - containerPort: 9096   # k3s pods, via the neon-kafka-mirror Service
+          hostPort: 9096
         - containerPort: 7071   # Prometheus metrics for the broker
           hostPort: 7071
       volumeMounts:
