@@ -51,6 +51,15 @@ podman build -t localhost/kafka-mirror/kafka-jmx:local .
 podman kube play podman/sage-kafka-pvc.yaml
 cd podman
 podman kube play --configmap mirror-secrets.yaml sage-kafka.yaml
+
+# If you need to re-deploy, stop mm2 first and then kafka.
+# Once both are stopped, redeploy the services with the --replace command
+# Podman on 4.9.3 (Thor's version) --replace, kills anything still running
+# If mm2 is not stopped properly, the mirror Kafka will have duplicates for that
+# short duration
+podman stop -t 60 kafka-mirror-mirrormaker
+podman logs --since "$t" kafka-mirror-mirrormaker 2>&1 | grep -E ' ERROR |[Ff]lush|MirrorMaker stopped'
+podman stop -t 60 kafka-mirror-sage-kafka
 podman kube play --replace --configmap mirror-secrets.yaml sage-kafka.yaml
 
 #Kubernetes (k3s on Sage Thor)
